@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            transition: 0.3s;
+            padding: 50px;
+            font-family: sans-serif;
+        }
+
+        /* We will apply these classes using JavaScript! */
+        .light-theme {
+            background-color: white;
+            color: black;
+        }
+
+        .dark-theme {
+            background-color: #333;
+            color: white;
+        }
+    </style>
+</head>
+
+<body class="light-theme" id="pageBody">
+    <h1 id="statusText">It is currently DAY</h1>
+    <button id="toggleBtn">Turn off the lights</button>
+    <script>
+        const bodyElement = document.getElementById('pageBody');
+        const btnElement = document.getElementById('toggleBtn');
+        const statusElement = document.getElementById('statusText');
+        let isDaytime = true;
+        btnElement.addEventListener('click', () => {
+            if (isDaytime) {
+                bodyElement.className = "dark-theme";
+                statusElement.textContent = "It is currently NIGHT";
+                btnElement.textContent = "Turn on the lights";
+                isDaytime = false;
+            } 
+            else {
+                bodyElement.className = "light-theme";
+                statusElement.textContent = "It is currently DAY";
+                btnElement.textContent = "Turn off the lights";
+                isDaytime = true;
+            }
+            // --- YOUR LOGIC HERE --
+            // 1. Check if 'isDaytime' is true.
+            // 2. If true: 
+            //    - Change bodyElement.className to "dark-theme"
+            //    - Change statusElement.textContent to "It is currently NIGHT"
+            //    - Change btnElement.textContent to "Turn on the lights"
+            //    - Set isDaytime to false.
+            // 3. Else (if it's night):
+            //    - Change everything back to the light-theme and DAY text.
+            //    - Set isDaytime to true.
+        });
+    </script>
+</body>
+
+</html>

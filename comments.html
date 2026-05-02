@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<style>
+    .comment-box {
+        border: 1px solid #ccc;
+        padding: 10px;
+        margin-top: 10px;
+        background:
+            #f9f9f9;
+    }
+
+    .author {
+        font-weight: bold;
+        color: blue;
+    }
+
+    .delete-btn {
+        color: red;
+        cursor: pointer;
+        font-size: 12px;
+        margin-left: 10px;
+    }
+</style>
+
+<body>
+    <h2>Leave a Comment</h2>
+    <input type="text" id="authorInput" placeholder="Your Name"><br><br>
+    <textarea id="commentInput" placeholder="Your comment..."></textarea><br><br>
+    <button id="postBtn">Post Comment</button>
+    <div id="commentSection"></div>
+    <script>
+        const authorIn = document.getElementById('authorInput');
+        const commentIn = document.getElementById('commentInput');
+        const postBtn = document.getElementById('postBtn');
+        const section = document.getElementById('commentSection');
+        postBtn.addEventListener('click', () => {
+            const authorText = authorIn.value;
+            const commentText = commentIn.value;
+            if (authorText === "" || commentText === "") {
+                alert("Please fill out both fields!");
+                return;
+            }
+            const newComment = document.createElement('div');
+            newComment.className = "comment-box";
+            
+        newComment.innerHTML = `<p class="author">${authorText}</p><p>${commentText}</p>`;
+    
+        section.appendChild(newComment);
+    
+        authorIn.value = "";
+        commentIn.value = "";
+            // --- YOUR LOGIC HERE --
+            // 1. Create a <div> element (call it 'newComment').
+            // 2. Add the class "comment-box" to it: newComment.className = "comment-box";
+            // 3. Set the innerHTML of newComment to include the authorText and commentText.
+            //    Example: `<p class="author">${authorText}</p><p>${commentText}</p>`
+            // 4. Append 'newComment' to the 'section'.
+            // 5. Clear both input boxes.
+        });
+    </script>
+</body>
+
+</html>
